@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin - Transport & Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>Transport & Management System — Admin</h1>
+        <nav>
+            <a href="index.html">Home Page</a>
+            <a href="customer.html">Customer Page</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="panel">
+            <h2>Admin Dashboard</h2>
+            <div class="tabs">
+                <button class="tab-button active" data-tab="shipments">Shipments</button>
+                <button class="tab-button" data-tab="optimization">Container Optimization</button>
+                <button class="tab-button" data-tab="fleet">Fleet Management</button>
+                <button class="tab-button" data-tab="financials">Financials</button>
+                <button class="tab-button" data-tab="inventory">Inventory</button>
+                <button class="tab-button" data-tab="reports">Reports</button>
+            </div>
+
+            <div id="tab-shipments" class="tab-content">
+                <div class="form-actions" style="margin-bottom: 15px;">
+                    <button id="btn-refresh-shipments">Refresh Shipments</button>
+                </div>
+                <h3>All Shipments</h3>
+                <table id="shipments-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Weight (kg)</th>
+                            <th>Req. Type</th>
+                            <th>Assigned Cont.</th>
+                            <th>Destination</th>
+                            <th>Price (₺)</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="tab-optimization" class="tab-content hidden">
+                <h3>Container Management and Assignment</h3>
+                <div class="form-actions" style="margin-bottom: 15px;">
+                    <button id="btn-run-optimization" class="btn-optimization">Run Optimization</button>
+                </div>
+                <h4>Containers</h4>
+                <table id="containers-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Capacity (kg)</th>
+                            <th>Current Load (kg)</th>
+                            <th>Utilization (%)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="tab-fleet" class="tab-content hidden">
+                <h3>Fleet (Ship & Truck) Details</h3>
+                <table id="fleet-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Capacity (kg)</th>
+                            <th>Fuel Cost/km (₺)</th>
+                            <th>Crew Cost (₺)</th>
+                            <th>Maintenance (₺)</th>
+                            <th>Total Fixed Expense (₺)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+
+                <h4 style="margin-top:20px;">Calculate Trip Expense</h4>
+                <form id="trip-calc-form" class="card form">
+                    <label>Vehicle
+                        <select id="trip-vehicle"></select>
+                    </label>
+                    <label>Distance (km)
+                        <input type="number" id="trip-distance" min="1" value="1000" required>
+                    </label>
+                    <div class="form-actions">
+                        <button type="button" id="btn-calc-trip-expense">Calculate Expense</button>
+                    </div>
+                </form>
+
+                <div id="trip-output" class="card" style="margin-top:10px;">Not yet calculated.</div>
+
+
+                <h3 style="margin-top:20px;">Assign Shipment to Vehicle</h3>
+                <form id="assign-fleet-form" class="card form">
+                    <label>Shipment/Container (Ready for Transport)
+                        <select id="assign-shipment-select">
+                            <option value="">-- Select a Ready Shipment --</option>
+                        </select>
+                    </label>
+                    <label>Vehicle (Available Fleet)
+                        <select id="assign-vehicle-select">
+                            <option value="">-- Select an Available Vehicle --</option>
+                        </select>
+                    </label>
+                    <div class="form-actions">
+                        <button type="button" id="btn-assign-fleet" style="background: #16a34a;">Assign Vehicle</button>
+                    </div>
+                </form>
+
+                <div id="assign-output" class="card hidden"></div>
+            </div>
+
+            <div id="tab-financials" class="tab-content hidden">
+                <h3>Company Financial Summary</h3>
+                <div id="financials-summary" class="card"></div>
+            </div>
+
+            <div id="tab-inventory" class="tab-content hidden">
+                <h3>Product Inventory</h3>
+                <div id="inventory-alert" class="card hidden" style="border-left: 4px solid #c0392b;"></div>
+                <table id="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Current Stock (kg)</th>
+                            <th>Min. Stock (kg)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="tab-reports" class="tab-content hidden">
+                <h3>Comprehensive Business Reports</h3>
+                <div class="form-actions" style="margin-bottom: 15px;">
+                    <button id="btn-generate-reports">Generate Reports</button>
+                </div>
+                <div id="reports-summary" class="card">Click 'Generate Reports' to view analytics.</div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><small>Demo Purpose — Admin Panel</small></footer>
+    <script src="admin.js"></script>
+</body>
+
+</html>

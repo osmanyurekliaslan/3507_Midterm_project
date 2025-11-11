@@ -1,0 +1,151 @@
+{
+    "DATA_KEY": "logistics_data",
+    "base_location": "Mugla, Turkey",
+    "rateMap": {
+        "Small": {
+            "capacity": 2000,
+            "rate": 5
+        },
+        "Medium": {
+            "capacity": 5000,
+            "rate": 8
+        },
+        "Large": {
+            "capacity": 10000,
+            "rate": 12
+        }
+    },
+    "distanceMap": {
+        "Berlin, Germany": 3000,
+        "Amsterdam, Netherlands": 2500,
+        "Paris, France": 3200,
+        "Stockholm, Sweden": 3500,
+        "Istanbul, Turkey": 700,
+        "Ankara, Turkey": 650
+    },
+    "containers": [
+        {
+            "id": "CNT-1",
+            "type": "Large",
+            "capacity": 10000,
+            "current_load": 0,
+            "status": "Empty",
+            "assigned_shipments": []
+        },
+        {
+            "id": "CNT-2",
+            "type": "Medium",
+            "capacity": 5000,
+            "current_load": 0,
+            "status": "Empty",
+            "assigned_shipments": []
+        },
+        {
+            "id": "CNT-3",
+            "type": "Small",
+            "capacity": 2000,
+            "current_load": 0,
+            "status": "Empty",
+            "assigned_shipments": []
+        }
+    ],
+    "fleet": [
+        {
+            "id": "S001",
+            "type": "Ship",
+            "name": "BlueSea",
+            "capacity": 100000,
+            "fuel_cost_per_km": 40,
+            "crew_cost": 20000,
+            "maintenance": 10000,
+            "total_expense": 70000
+        },
+        {
+            "id": "S002",
+            "type": "Ship",
+            "name": "OceanStar",
+            "capacity": 120000,
+            "fuel_cost_per_km": 50,
+            "crew_cost": 25000,
+            "maintenance": 12000,
+            "total_expense": 87000
+        },
+        {
+            "id": "S003",
+            "type": "Ship",
+            "name": "Aegean Wind",
+            "capacity": 90000,
+            "fuel_cost_per_km": 35,
+            "crew_cost": 18000,
+            "maintenance": 8000,
+            "total_expense": 61000
+        },
+        {
+            "id": "T101",
+            "type": "Truck",
+            "name": "RoadKing",
+            "capacity": 10000,
+            "fuel_cost_per_km": 8,
+            "crew_cost": 3000,
+            "maintenance": 2000,
+            "total_expense": 8000
+        },
+        {
+            "id": "T102",
+            "type": "Truck",
+            "name": "FastMove",
+            "capacity": 12000,
+            "fuel_cost_per_km": 9,
+            "crew_cost": 3500,
+            "maintenance": 2500,
+            "total_expense": 9000
+        },
+        {
+            "id": "T103",
+            "type": "Truck",
+            "name": "CargoPro",
+            "capacity": 9000,
+            "fuel_cost_per_km": 7,
+            "crew_cost": 2800,
+            "maintenance": 2000,
+            "total_expense": 7800
+        },
+        {
+            "id": "T104",
+            "type": "Truck",
+            "name": "HeavyLoad",
+            "capacity": 15000,
+            "fuel_cost_per_km": 10,
+            "crew_cost": 4000,
+            "maintenance": 3000,
+            "total_expense": 10500
+        }
+    ],
+    "inventory": [
+        {
+            "category": "Fresh",
+            "quantity": 4500,
+            "min_stock": 2000,
+            "status": "OK"
+        },
+        {
+            "category": "Frozen",
+            "quantity": 1200,
+            "min_stock": 1000,
+            "status": "Low"
+        },
+        {
+            "category": "Organic",
+            "quantity": 8000,
+            "min_stock": 2500,
+            "status": "OK"
+        }
+    ],
+    "financials": {
+        "total_revenue": 0,
+        "other_expenses": 80000,
+        "tax_rate": 0.20
+    },
+    "shipments": [],
+    "trips": []
+}

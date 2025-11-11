@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Customer - Transport & Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>Transport & Management System — Customer</h1>
+        <nav>
+            <a href="index.html">Home Page</a>
+            <a href="admin.html">Admin Page</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="panel" id="tracking-panel">
+            <h3>Shipment Tracking</h3>
+            <div class="card">
+                <label>Order ID:
+                    <input type="text" id="track-id" placeholder="e.g.: SHP-101">
+                </label>
+                <div class="form-actions" style="margin-top:0.5rem">
+                    <button id="btn-track">Track</button>
+                    <button id="btn-clear-track" style="background:#6a6e78;">Clear</button>
+                </div>
+                <div id="tracking-result" style="margin-top:.75rem"></div>
+            </div>
+        </section>
+        <section class="panel" id="shipment-panel">
+            <h2>Create Shipment</h2>
+            <p>Create your shipment based on the destination you select, starting from Muğla.</p>
+            <form id="create-shipment-form" class="card form" novalidate>
+                <label>Customer Name
+                    <input type="text" id="cust-name" required placeholder="Full Name">
+                </label>
+                <label>Product Name
+                    <select id="prod-name">
+                        <option value="Blueberries">Blueberries</option>
+                    </select>
+                </label>
+                <label>Category
+                    <select id="prod-category"></select>
+                </label>
+                <label>Weight (kg)
+                    <input type="number" id="weight" min="1" value="500" required>
+                </label>
+                <label>Container Type
+                    <select id="container-type"></select>
+                </label>
+                <label>Destination
+                    <select id="destination"></select>
+                </label>
+                <label>Distance (km) <small>(Based on Muğla)</small>
+                    <input type="number" id="distance" readonly>
+                </label>
+                <div class="form-actions">
+                    <button type="button" id="calc-price" style="background:#6a6e78;">Calculate Price</button>
+                    <button type="submit" id="btn-create-shipment">Create Shipment</button>
+                </div>
+            </form>
+            <div id="success-message" class="card hidden" style="border-left:4px solid #16a34a"></div>
+            <div class="card" id="result-card">
+                <h3>Result</h3>
+                <div id="price-output">Not yet calculated.</div>
+                <div id="order-output"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <small>Demo Purpose — Customer Page</small>
+    </footer>
+    <script src="customer.js"></script>
+</body>
+
+</html>
